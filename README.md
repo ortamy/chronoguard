@@ -312,3 +312,16 @@ See [`READINESS.md`](<C:\Users\DELL\Desktop\chronoguard\READINESS.md>) for the r
 verdict and the Hacksgiving checklist. Remaining external actions: push the prepared git repository
 to a public GitHub repo, record the demo video, and post the demo tagging `@flydotio`.
 
+
+
+## Offline verification (no live infrastructure)
+
+Run `python tests/run_offline.py` on Python 3.12. The same command is used by
+the read-only public GitHub Actions workflow for PRs and pushes to main.
+The harness runs 53 existing deterministic and mock-backed tests in a temporary
+workspace, with HTTP restricted to loopback and redirects denied. Six native or
+live-service cases are explicitly excluded by name and remain available in the
+original suites. This is not a verification of live Sprite checkpoint restore,
+real provider/gateway access, deployed frontend, nor production health. It
+does not start or wake a remote Sprite, use credentials, or deploy anything.
+The existing 14-day keepalive workflow and its expiration are unchanged.
