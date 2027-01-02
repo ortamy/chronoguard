@@ -82,7 +82,7 @@ def main():
             # Restore original functions between modules to avoid fixture leakage.
             originals = {name: getattr(cg, name) for name in
                          ("connector_discover", "connector_find", "connector_call", "_http_json")}
-            for name in ("test_guard", "test_v2", "test_v3"):
+            for name in ("test_guard", "test_v2", "test_v3", "test_policy_model"):
                 for key, value in originals.items():
                     setattr(cg, key, value)
                 cg._connector_cache.update({"ts": 0, "data": None})
